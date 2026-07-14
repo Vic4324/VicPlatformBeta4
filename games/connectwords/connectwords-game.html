@@ -1,0 +1,503 @@
+<!DOCTYPE html>
+<html lang="en" translate="no">
+
+<head>
+
+    <meta name="google" content="notranslate">
+    <meta name="translate" content="no">
+
+    <title>Vic Platform - Connect Words</title>
+
+    <link rel="stylesheet" href="connectwords.css">
+
+</head>
+
+<body translate="no">
+
+<!-- ===================================================== -->
+<!-- INTRO CUTSCENE -->
+<!-- ===================================================== -->
+
+<div id="introScreen" class="intro-screen">
+
+    <div class="intro-bg">
+
+        <span>APPLE</span>
+        <span>HELLO</span>
+        <span>VICTORY</span>
+        <span>PLANET</span>
+        <span>BUTTON</span>
+        <span>FANTASY</span>
+        <span>REMEDY</span>
+        <span>MUSIC</span>
+        <span>CAT</span>
+        <span>MELODY</span>
+        <span>OCEAN</span>
+        <span>WIN</span>
+
+    </div>
+
+    <div class="intro-center">
+
+        <div class="intro-vic">
+            VIC PLATFORM
+        </div>
+
+        <h1 class="intro-title">
+            CONNECT WORDS
+        </h1>
+
+        <p class="intro-sub">
+            Learn • Memory • Tactics
+        </p>
+
+    </div>
+
+</div>
+
+<!-- ===================================================== -->
+<!-- MAIN WRAPPER -->
+<!-- ===================================================== -->
+
+<div class="game-wrapper">
+
+    <!-- ================================================= -->
+    <!-- MENU -->
+    <!-- ================================================= -->
+
+    <div id="menuScreen" class="menu-screen">
+
+        <!-- ONLINE PANEL -->
+
+<div id="onlinePanel" class="popup-panel">
+
+    <div class="popup-card">
+
+        <h2>🌍 Play Online</h2>
+
+        <p>Searching for another player...</p>
+
+        <div class="loading-circle"></div>
+
+        <button id="cancelSearchBtn">
+            Cancel
+        </button>
+
+    </div>
+
+</div>
+
+<!-- PRIVATE ROOM -->
+
+<div id="privateRoomPanel" class="popup-panel">
+
+    <div class="popup-card">
+
+        <h2>🔒 Private Rooms</h2>
+
+        <button id="createRoomBtn">
+
+            ➕ Create Room
+
+        </button>
+
+        <div id="roomList">
+
+            No rooms available.
+
+        </div>
+
+        <button id="closeRoomBtn">
+
+            Close
+
+        </button>
+
+    </div>
+
+</div>
+
+<!-- HOST ROOM PANEL -->
+
+<div id="hostRoomPanel" class="popup-panel">
+
+    <div class="popup-card host-room-card">
+
+        <h2>👑 YOUR PRIVATE ROOM</h2>
+
+        <img
+            id="hostAvatar"
+            class="host-avatar"
+            src="../../images/default-avatar.png">
+
+        <h3 id="hostName">
+            Guest
+        </h3>
+
+        <div class="waiting-text">
+
+            Waiting for player...
+
+        </div>
+
+        <div class="loading-dots">
+
+            <span></span>
+            <span></span>
+            <span></span>
+
+        </div>
+
+        <h3>
+
+            Incoming Requests
+
+        </h3>
+
+        <div id="requestList">
+
+            No requests yet.
+
+        </div>
+
+        <button id="cancelRoomBtn">
+
+            Cancel Room
+
+        </button>
+
+    </div>
+
+</div>
+
+        <div class="menu-card">
+
+            <h1 class="menu-logo">
+                CONNECT WORDS
+            </h1>
+
+            <p class="menu-subtitle">
+                Learn • Memory • Tactics
+            </p>
+
+            <!-- PLAYER CARD -->
+
+            <div class="player-card">
+
+                <img
+                    id="menuAvatar"
+                    class="menu-avatar"
+                    src="../../images/default-avatar.png"
+                    alt="Avatar">
+
+                <div class="player-info">
+
+                    <div id="menuPlayerName">
+                        Guest
+                    </div>
+
+                    <div class="menu-coins">
+
+                        💰
+                        <span id="menuCoins">
+                            0
+                        </span>
+
+                        Coins
+
+                    </div>
+
+                </div>
+
+            </div>
+
+            <!-- MENU BUTTONS -->
+
+            <div class="menu-buttons">
+
+                <button id="onlineBtn">
+                    🌍 Play Online - Alpha (NEW!)
+                </button>
+
+                <button id="botBtn">
+                    🤖 Practice Bot
+                </button>
+
+                <button id="privateBtn">
+                    🔒 Private Room - Beta (NEW!)
+                </button>
+
+                <button id="spectateBtn">
+                    👀 Spectate (COMING SOON!)
+                </button>
+
+                <button id="leaderboardBtn" disabled>
+                    🏆 Leaderboard (COMING SOON!)
+                </button>
+
+                <button id="shopBtn" disabled>
+                    🛒 Shop (COMING SOON!)
+                </button>
+
+                <button id="menuExitBtn" class="leave-btn">
+                    ← Exit Game
+                </button>
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <!-- ================================================= -->
+    <!-- GAMEPLAY -->
+    <!-- ================================================= -->
+
+    <div id="gameScreen" class="game-area">
+
+        <h1>Connect Words</h1>
+
+        <!-- PLAYER INFO -->
+
+        <div class="top-bar">
+
+            <div>
+                Player:
+                <span id="playerName">
+                    Guest
+                </span>
+            </div>
+
+            <div>
+                Coins:
+                <span id="cash">
+                    0
+                </span>
+            </div>
+
+            <div>
+                Hearts:
+                <span id="heartCount">
+                    2
+                </span>
+            </div>
+
+            <div id="turnIndicator" class="turn-indicator">
+
+    <div class="turn-title">
+        CURRENT TURN
+    </div>
+
+    <div id="turnText">
+        Waiting...
+            </div>
+        </div>
+    </div>
+
+        <!-- GAME CONTROLS -->
+
+        <div class="game-controls">
+
+            <button
+                id="leaveBtn"
+                class="leave-btn">
+
+                ← Leave Game
+
+            </button>
+
+        </div>
+
+        <!-- CURRENT WORD -->
+
+        <div class="current-box">
+
+            Current Word:
+
+            <div id="currentWord" class="current-word">
+
+                ---
+
+            </div>
+
+        </div>
+
+        <!-- TIMER -->
+
+        <div class="timer-box">
+
+            Timer:
+
+            <span id="timer">
+
+                20
+
+            </span>
+
+        </div>
+
+        <!-- INPUT -->
+
+        <div class="input-box">
+
+            <input
+                id="wordInput"
+                placeholder="Enter word..."
+                disabled>
+
+            <button
+                id="submitWord"
+                disabled>
+
+                Submit
+
+            </button>
+
+        </div>
+
+        <!-- STATS -->
+
+        <div class="stats">
+
+    <div>
+        Words:
+        <span id="wordCount">
+            0
+        </span>
+    </div>
+
+    <div>
+        Wins:
+        <span id="wins">
+            0
+        </span>
+    </div>
+
+    <div>
+        Streak:
+        <span id="winStreak">
+            0
+        </span>
+    </div>
+
+</div>
+
+        <!-- HEARTS -->
+
+        <div class="hearts">
+
+    <div>
+
+    <span id="playerHeartName">
+
+        Player
+
+    </span>:
+
+    <span id="playerHearts">
+        ❤️❤️
+
+    </span>
+</div>
+
+<div>
+    <span id="enemyHeartName">
+
+        Bot
+
+    </span>:
+
+    <span id="botHearts">
+        ❤️❤️
+
+        </span>
+
+    </div>
+
+</div>
+
+        <!-- MESSAGE -->
+
+        <div
+            id="gameMessage"
+            class="message">
+
+        </div>
+
+        <!-- END PANEL -->
+
+        <div
+    id="endGamePanel"
+    class="end-game-panel">
+
+    <div class="end-game-card">
+
+        <h2 id="endTitle">
+            Game Over
+        </h2>
+
+        <p id="endReason"></p>
+
+        <div class="end-buttons">
+
+            <div
+    id="rematchRequestBox"
+    style="display:none;">
+
+    <p>
+
+        Opponent wants a rematch
+
+    </p>
+
+    <button id="acceptRematchBtn">
+
+        Accept
+
+    </button>
+
+    <button id="declineRematchBtn">
+
+        Decline
+
+    </button>
+
+</div>
+
+            <button id="rematchBtn">
+                🔄 Rematch
+            </button>
+
+            <button id="exitBtn">
+                🏠 Back to Lobby
+            </button>
+
+        </div>
+
+    </div>
+
+</div>
+
+        <!-- USED WORDS -->
+
+        <div class="used-title">
+
+            Used Words
+
+        </div>
+
+        <div
+            id="usedWords"
+            class="used-list">
+
+        </div>
+
+    </div>
+
+</div>
+
+<script type="module" src="../../script.js"></script>
+<script type="module" src="connectwords-game.js"></script>
+
+</body>
+</html>

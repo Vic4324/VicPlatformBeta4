@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+
+<html>
+<head>
+    <title>Chess Clash - Vic Platform</title>
+    <link rel="stylesheet" href="../../style.css">
+</head>
+<body>
+
+<!-- SIDEBAR -->
+
+<div class="sidebar">
+    <h2>Vic Platform</h2>
+
+<button onclick="location.href='../../index.html'">🏠 Home</button>
+<button onclick="location.href='../../games.html'">🎮 Games</button>
+<button onclick="location.href='../../profile.html'">👤 Profile</button>
+<button onclick="location.href='../../chat.html'">💬 Chat</button>
+<button onclick="location.href='../../login.html'">🔑 Login</button>
+<button onclick="location.href='../../friends.html'">👥 Friends</button>
+<button onclick="location.href='../../notifications.html'">🔔 Notifications</button>
+<button onclick="location.href='../../settings.html'">⚙️ Settings</button>
+
+</div>
+
+<!-- MAIN -->
+
+<div class="main">
+
+<!-- TOPBAR -->
+<div class="topbar">
+
+    <input
+        type="text"
+        id="searchInput"
+        placeholder="🔍 Search games...">
+
+    <div class="userinfo">
+
+        <img
+            id="topAvatar"
+            class="top-avatar"
+            src="https://placehold.co/40x40">
+
+        <div class="user-text">
+            <div id="topUsername">Guest</div>
+            <div
+                class="coins"
+                id="topCoins">
+                🪙 0 Coins
+            </div>
+        </div>
+
+    </div>
+
+</div>
+
+<!-- BANNER -->
+<img
+    class="banner"
+    src="https://placehold.co/900x300"
+    alt="Chess Clash">
+
+<h1>Chess Clash</h1>
+
+<div class="game-description">
+    Only geniuses can master the art of Chess Clash! Challenge your friends or players worldwide in this strategic battle of wits. With stunning graphics and intuitive gameplay, Chess Clash brings the classic game of chess to life like never before. Are you ready to make your move?
+    
+</div>
+
+<!-- GAME STATS -->
+<div class="game-stats">
+
+    <div class="like-box">
+         <span id="like-chessclash">0 Likes</span>
+    </div>
+
+    <button
+        class="like-btn"
+        onclick="likeGame('chessclash')">
+        ❤️ Like
+    </button>
+
+</div>
+
+<br>
+
+<button class="play-button"
+        onclick="location.href='chessclash-game.html'">
+    ▶ Play
+</button>
+
+</div>
+
+<!-- SCRIPT -->
+
+<script type="module" src="../../script.js"></script>
+
+<script type="module">
+window.addEventListener("DOMContentLoaded", async () => {
+
+    loadTopbar();
+    loadLikes();
+
+});
+</script>
+
+</body>
+</html>

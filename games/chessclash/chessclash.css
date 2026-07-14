@@ -1,0 +1,2074 @@
+/*==================================================
+    CHESS CLASH
+    VIC PLATFORM
+
+    CSS VERSION 0.1
+==================================================*/
+
+
+
+/*==================================================
+    RESET
+==================================================*/
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    user-select:none;
+}
+
+html,
+body{
+    width:100%;
+    min-height:100vh;
+    overflow-x:hidden;
+    overflow-y:auto;
+
+    font-family:
+    Arial,
+    Helvetica,
+    sans-serif;
+
+}
+
+
+
+/*==================================================
+    ROOT
+==================================================*/
+
+:root{
+
+    /* Background */
+
+    --bg:#181A20;
+
+    --panel:#22252E;
+
+    --panelDark:#1D2028;
+
+    --panelBorder:#343843;
+
+    /* Accent */
+
+    --green:#18C964;
+
+    --greenHover:#24E97A;
+
+    --red:#F44336;
+
+    --yellow:#FFD54F;
+
+    --blue:#4DA3FF;
+
+    /* Chess */
+
+    --lightSquare:#F0D9B5;
+
+    --darkSquare:#B58863;
+
+    --moveHighlight:#F6F669;
+
+    --selected:#36CFFF;
+
+    --check:#FF4B4B;
+
+    /* Text */
+
+    --text:#FFFFFF;
+
+    --textGray:#BBBBBB;
+
+    /* Radius */
+
+    --radius:14px;
+
+}
+
+
+
+/*==================================================
+    BODY
+==================================================*/
+
+body{
+
+    background:
+
+    linear-gradient(
+
+        180deg,
+
+        #181A20,
+
+        #111318
+
+    );
+
+    color:white;
+
+}
+
+
+
+/*==================================================
+    LOADING
+==================================================*/
+
+#loadingScreen{
+
+    position:fixed;
+
+    inset:0;
+
+    background:#111318;
+
+    display:flex;
+
+    flex-direction:column;
+
+    justify-content:center;
+
+    align-items:center;
+
+    z-index:99999;
+
+}
+
+.loadingLogo h1{
+
+    font-size:54px;
+
+    margin-bottom:10px;
+
+}
+
+.loadingLogo p{
+
+    color:#8F96A3;
+
+    text-align:center;
+
+}
+
+.loadingBar{
+
+    width:340px;
+
+    height:10px;
+
+    margin-top:40px;
+
+    border-radius:50px;
+
+    overflow:hidden;
+
+    background:#2B2E38;
+
+}
+
+#loadingFill{
+
+    width:0%;
+
+    height:100%;
+
+    background:var(--green);
+
+}
+
+
+
+/*==================================================
+    GAME
+==================================================*/
+
+#game{
+    display:grid;
+    grid-template-columns:240px 1fr 280px;
+    height:100vh;
+    overflow:hidden;
+}
+
+
+
+/*==================================================
+    LEFT PANEL
+==================================================*/
+
+#leftPanel{
+
+    background:var(--panelDark);
+
+    border-right:
+
+    1px solid
+
+    var(--panelBorder);
+
+    padding:12px;
+
+    display:flex;
+
+    flex-direction:column;
+
+    gap:18px;
+
+    overflow:auto;
+
+}
+
+
+
+/*==================================================
+    CENTER
+==================================================*/
+
+#centerPanel{
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    justify-content:flex-start;
+    height:100%;
+    overflow:hidden;
+}
+
+
+
+/*==================================================
+    RIGHT PANEL
+==================================================*/
+
+#rightPanel{
+
+    background:var(--panelDark);
+
+    border-left:
+
+    1px solid
+
+    var(--panelBorder);
+
+    padding:12px;
+
+    display:flex;
+
+    flex-direction:column;
+
+    gap:20px;
+
+    overflow:auto;
+
+}
+
+/*==================================================
+    LOGO CARD
+==================================================*/
+
+.logoCard{
+
+    background:var(--panel);
+
+    border:1px solid var(--panelBorder);
+
+    border-radius:var(--radius);
+
+    padding:18px;
+
+    text-align:center;
+
+    box-shadow:0 0 20px rgba(0,0,0,.25);
+
+}
+
+.logoCard h2{
+
+    font-size:28px;
+
+    color:var(--green);
+
+    margin-bottom:8px;
+
+}
+
+.logoCard span{
+
+    color:var(--textGray);
+
+    font-size:14px;
+
+}
+
+
+
+/*==================================================
+    PLAYER CARD
+==================================================*/
+
+.playerCard{
+
+    display:flex;
+
+    align-items:center;
+
+    gap:15px;
+
+    background:var(--panel);
+
+    border:1px solid var(--panelBorder);
+
+    border-radius:var(--radius);
+
+    padding:15px;
+
+    transition:.25s;
+
+}
+
+.playerCard:hover{
+
+    transform:translateY(-2px);
+
+    border-color:var(--green);
+
+    box-shadow:0 0 18px rgba(24,201,100,.15);
+
+}
+
+.playerCard img{
+
+    width:72px;
+
+    height:72px;
+
+    border-radius:50%;
+
+    object-fit:cover;
+
+    background:#333;
+
+    border:3px solid var(--green);
+
+}
+
+.playerText{
+
+    flex:1;
+
+}
+
+.playerText h3{
+
+    font-size:20px;
+
+    margin-bottom:6px;
+
+}
+
+.playerText p{
+
+    color:var(--textGray);
+
+    margin-bottom:5px;
+
+}
+
+.playerText span{
+
+    color:#FFD54F;
+
+    font-size:14px;
+
+}
+
+
+
+/*==================================================
+    CLOCK
+==================================================*/
+
+.clock{
+
+    background:var(--panel);
+
+    border:1px solid var(--panelBorder);
+
+    border-radius:var(--radius);
+
+    text-align:center;
+
+    padding:15px;
+
+}
+
+.clock span{
+
+    color:var(--textGray);
+
+    font-size:13px;
+
+    letter-spacing:1px;
+
+}
+
+.clock h2{
+
+    margin-top:8px;
+
+    font-size:38px;
+
+    font-weight:bold;
+
+    font-family:monospace;
+
+}
+
+
+
+/*==================================================
+    MATCH INFO
+==================================================*/
+
+#matchInfo{
+
+    background:var(--panel);
+
+    border:1px solid var(--panelBorder);
+
+    border-radius:var(--radius);
+
+    padding:16px;
+
+    display:flex;
+
+    flex-direction:column;
+
+    gap:10px;
+
+}
+
+#gameStatus{
+
+    font-size:18px;
+
+    color:white;
+
+}
+
+#connectionStatus{
+
+    color:var(--green);
+
+}
+
+#ping{
+
+    color:var(--textGray);
+
+}
+
+
+
+/*==================================================
+    MENU BUTTONS
+==================================================*/
+
+#menuButtons{
+
+    display:flex;
+
+    flex-direction:column;
+
+    gap:12px;
+
+    margin-top:auto;
+
+}
+
+#menuButtons button{
+
+    height:52px;
+
+    border:none;
+
+    border-radius:12px;
+
+    background:var(--green);
+
+    color:white;
+
+    cursor:pointer;
+
+    font-size:16px;
+
+    font-weight:bold;
+
+    transition:.2s;
+
+}
+
+#menuButtons button:hover{
+
+    background:var(--greenHover);
+
+    transform:translateY(-2px);
+
+}
+
+#menuButtons button:active{
+
+    transform:scale(.97);
+
+}
+
+
+
+/*==================================================
+    TOP BAR
+==================================================*/
+
+#topBar{
+
+    width:100%;
+
+    height:50px;
+
+    display:flex;
+
+    justify-content:space-between;
+
+    align-items:center;
+
+    margin-bottom:20px;
+
+    padding:0 20px;
+
+    border-radius:var(--radius);
+
+    background:var(--panel);
+
+    border:1px solid var(--panelBorder);
+
+}
+
+#turnText{
+
+    font-size:22px;
+
+    font-weight:bold;
+
+}
+
+#fpsCounter{
+
+    color:var(--textGray);
+
+}
+
+
+
+/*==================================================
+    BOTTOM BAR
+==================================================*/
+
+#bottomBar{
+
+    display:flex;
+
+    gap:15px;
+
+    margin-top:10px;
+
+}
+
+#bottomBar button{
+
+    padding:12px 22px;
+
+    border:none;
+
+    border-radius:10px;
+
+    background:var(--panel);
+
+    border:1px solid var(--panelBorder);
+
+    color:white;
+
+    cursor:pointer;
+
+    transition:.2s;
+
+}
+
+#bottomBar button:hover{
+
+    border-color:var(--green);
+
+    background:#2A2E39;
+
+}
+
+/*==================================================
+    BOARD WRAPPER
+==================================================*/
+
+#boardContainer{
+    flex:1;
+    width:100%;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    margin-top:auto;
+    margin-bottom:auto;
+}
+
+#boardWrapper{
+    position:relative;
+    width: min(70vh, 620px);
+    height: min(70vh, 620px);
+    display:flex;
+    justify-content:center;
+    align-items:center;
+}
+
+
+
+/*==================================================
+    BOARD
+==================================================*/
+
+#board{
+
+    width:100%;
+
+    height:100%;
+
+    aspect-ratio:1/1;
+
+    display:grid;
+
+    grid-template-columns:repeat(8,1fr);
+
+    grid-template-rows:repeat(8,1fr);
+
+    border-radius:18px;
+
+    overflow:hidden;
+
+    border:5px solid #2F333D;
+
+    box-shadow:
+
+        0 0 30px rgba(0,0,0,.45),
+
+        0 0 10px rgba(24,201,100,.12);
+
+    background:#000;
+
+}
+
+
+
+/*==================================================
+    SQUARE
+==================================================*/
+
+.square{
+
+    position:relative;
+
+    overflow: visible;
+
+    display:flex;
+
+    justify-content:center;
+
+    align-items:center;
+
+    transition:
+
+        background .18s,
+
+        transform .15s;
+
+    cursor:pointer;
+
+}
+
+.square.light{
+
+    background:var(--lightSquare);
+
+}
+
+.square.dark{
+
+    background:var(--darkSquare);
+
+}
+
+.square:hover{
+
+    filter:brightness(1.08);
+
+}
+
+
+
+/*==================================================
+    COORDINATES
+==================================================*/
+
+.square.file::after{
+
+    position:absolute;
+
+    bottom:5px;
+
+    right:7px;
+
+    font-size:12px;
+
+    font-weight:bold;
+
+    opacity:.45;
+
+}
+
+.square.rank::before{
+
+    position:absolute;
+
+    top:5px;
+
+    left:7px;
+
+    font-size:12px;
+
+    font-weight:bold;
+
+    opacity:.45;
+
+}
+
+.square.file::after{
+
+    content:attr(data-file);
+
+}
+
+.square.rank::before{
+
+    content:attr(data-rank);
+
+}
+
+.light.file::after,
+.light.rank::before{
+
+    color:#8B5A2B;
+
+}
+
+.dark.file::after,
+.dark.rank::before{
+
+    color:#F4E8D5;
+
+}
+
+
+
+/*==================================================
+    PIECES
+==================================================*/
+
+.piece{
+
+    position:absolute;
+
+    width:130%;
+
+    height:130%;
+
+    object-fit:contain;
+
+    pointer-events:none;
+
+    transition:
+
+        transform .18s,
+
+        filter .18s;
+
+    z-index:20;
+
+}
+
+.square:hover .piece{
+
+    transform:scale(1.05);
+
+}
+
+
+
+/*==================================================
+    SELECTED
+==================================================*/
+
+.square.selected{
+
+    box-shadow:
+
+        inset 0 0 0 5px
+
+        var(--selected);
+
+}
+
+
+
+/*==================================================
+    LAST MOVE
+==================================================*/
+
+.square.lastMove{
+
+    background:
+
+    var(--moveHighlight) !important;
+
+}
+
+
+
+/*==================================================
+    CHECK
+==================================================*/
+
+.square.check{
+
+    background:
+
+    var(--check) !important;
+
+}
+
+
+
+/*==================================================
+    LEGAL MOVE
+==================================================*/
+
+.square.legal::after{
+
+    content:"";
+
+    position:absolute;
+
+    width:18px;
+
+    height:18px;
+
+    border-radius:50%;
+
+    background:
+
+        rgba(0,0,0,.35);
+
+}
+
+
+
+/*==================================================
+    CAPTURE
+==================================================*/
+
+.square.capture::after{
+
+    content:"";
+
+    position:absolute;
+
+    width:72%;
+
+    height:72%;
+
+    border-radius:50%;
+
+    border:5px solid
+
+        rgba(0,0,0,.35);
+
+}
+
+
+
+/*==================================================
+    PREMOVE
+==================================================*/
+
+.square.premove{
+
+    outline:4px dashed
+
+        #58B9FF;
+
+    outline-offset:-4px;
+
+}
+
+
+
+/*==================================================
+    DRAGGING
+==================================================*/
+
+.piece.dragging{
+
+    cursor:grabbing;
+
+    transform:scale(1.15);
+
+    filter:
+
+        drop-shadow(
+
+            0 0 10px
+
+            rgba(0,0,0,.45)
+
+        );
+
+}
+
+
+
+/*==================================================
+    BOARD ANIMATION
+==================================================*/
+
+#board{
+
+    animation:
+
+        boardAppear
+
+        .35s ease;
+
+}
+
+@keyframes boardAppear{
+
+    from{
+
+        opacity:0;
+
+        transform:scale(.94);
+
+    }
+
+    to{
+
+        opacity:1;
+
+        transform:scale(1);
+
+    }
+
+}
+
+/*==================================================
+    PANEL
+==================================================*/
+
+.panel{
+
+    background:var(--panel);
+
+    border:1px solid var(--panelBorder);
+
+    border-radius:16px;
+
+    padding:16px;
+
+    display:flex;
+
+    flex-direction:column;
+
+    gap:14px;
+
+    box-shadow:
+
+        0 8px 20px rgba(0,0,0,.22);
+
+}
+
+.panelHeader{
+
+    display:flex;
+
+    justify-content:space-between;
+
+    align-items:center;
+
+}
+
+.panelHeader h2{
+
+    font-size:20px;
+
+}
+
+.panelHeader button{
+
+    border:none;
+
+    background:transparent;
+
+    color:var(--green);
+
+    cursor:pointer;
+
+    font-size:14px;
+
+}
+
+
+
+/*==================================================
+    MOVE HISTORY
+==================================================*/
+
+#moveHistory{
+
+    height:260px;
+
+    overflow-y:auto;
+
+    overflow-x:hidden;
+
+    display:flex;
+
+    flex-direction:column;
+
+    gap:6px;
+
+    padding-right:6px;
+
+}
+
+.moveRow{
+
+    display:grid;
+
+    grid-template-columns:
+
+        42px
+
+        1fr
+
+        1fr;
+
+    align-items:center;
+
+    gap:8px;
+
+    padding:8px 10px;
+
+    border-radius:8px;
+
+    transition:.18s;
+
+}
+
+.moveRow:hover{
+
+    background:#2A2D37;
+
+}
+
+.moveNumber{
+
+    color:var(--textGray);
+
+    font-size:13px;
+
+}
+
+.moveWhite,
+.moveBlack{
+
+    font-weight:bold;
+
+}
+
+
+
+/*==================================================
+    SCROLLBAR
+==================================================*/
+
+#moveHistory::-webkit-scrollbar,
+#chatMessages::-webkit-scrollbar{
+
+    width:8px;
+
+}
+
+#moveHistory::-webkit-scrollbar-thumb,
+#chatMessages::-webkit-scrollbar-thumb{
+
+    background:#3D424F;
+
+    border-radius:20px;
+
+}
+
+
+
+/*==================================================
+    CAPTURED PIECES
+==================================================*/
+
+#capturedWhite,
+#capturedBlack{
+
+    min-height:42px;
+
+    display:flex;
+
+    flex-wrap:wrap;
+
+    gap:6px;
+
+}
+
+.capturePiece{
+
+    width:28px;
+
+    height:28px;
+
+}
+
+
+
+/*==================================================
+    CHAT
+==================================================*/
+
+.chatPanel{
+
+    flex:1;
+
+}
+
+#chatMessages{
+
+    flex:1;
+
+    min-height:260px;
+
+    max-height:360px;
+
+    overflow-y:auto;
+
+    display:flex;
+
+    flex-direction:column;
+
+    gap:10px;
+
+    padding:6px;
+
+}
+
+.chatMessage{
+
+    background:#2A2D37;
+
+    border-radius:12px;
+
+    padding:10px;
+
+    animation:
+
+        chatAppear
+
+        .2s ease;
+
+}
+
+.chatName{
+
+    color:var(--green);
+
+    font-weight:bold;
+
+    margin-bottom:5px;
+
+}
+
+.chatText{
+
+    color:white;
+
+    word-break:break-word;
+
+}
+
+.chatTime{
+
+    color:var(--textGray);
+
+    font-size:11px;
+
+    margin-top:5px;
+
+}
+
+.chatBottom{
+
+    display:flex;
+
+    gap:8px;
+
+}
+
+.chatBottom input{
+
+    flex:1;
+
+    height:44px;
+
+    background:#181A20;
+
+    color:white;
+
+    border:1px solid var(--panelBorder);
+
+    border-radius:10px;
+
+    padding:0 14px;
+
+    outline:none;
+
+}
+
+.chatBottom input:focus{
+
+    border-color:var(--green);
+
+}
+
+.chatBottom button{
+
+    width:90px;
+
+    border:none;
+
+    border-radius:10px;
+
+    background:var(--green);
+
+    color:white;
+
+    cursor:pointer;
+
+    transition:.2s;
+
+}
+
+.chatBottom button:hover{
+
+    background:var(--greenHover);
+
+}
+
+
+
+/*==================================================
+    WINDOWS
+==================================================*/
+
+.window{
+
+    position:fixed;
+
+    left:50%;
+
+    top:50%;
+
+    transform:
+
+        translate(-50%,-50%);
+
+    background:var(--panel);
+
+    border:1px solid var(--panelBorder);
+
+    border-radius:18px;
+
+    padding:26px;
+
+    min-width:420px;
+
+    max-width:90vw;
+
+    max-height:90vh;
+
+    overflow:auto;
+
+    z-index:500;
+
+    box-shadow:
+
+        0 20px 60px rgba(0,0,0,.55);
+
+}
+
+
+
+/*==================================================
+    HIDDEN
+==================================================*/
+
+.hidden{
+
+    display:none !important;
+
+}
+
+
+
+/*==================================================
+    TOAST
+==================================================*/
+
+#toastContainer{
+
+    position:fixed;
+
+    right:25px;
+
+    bottom:25px;
+
+    display:flex;
+
+    flex-direction:column;
+
+    gap:12px;
+
+    z-index:1000;
+
+}
+
+.toast{
+
+    background:#242831;
+
+    border-left:5px solid var(--green);
+
+    padding:14px 18px;
+
+    border-radius:10px;
+
+    animation:
+
+        toastAppear
+
+        .25s ease;
+
+}
+
+
+
+/*==================================================
+    EFFECTS
+==================================================*/
+
+#effectsContainer{
+
+    pointer-events:none;
+
+    position:fixed;
+
+    inset:0;
+
+    z-index:300;
+
+}
+
+
+
+/*==================================================
+    WIN SCREEN
+==================================================*/
+
+#resultWindow{
+
+    text-align:center;
+
+}
+
+#resultTitle{
+
+    font-size:44px;
+
+    margin-bottom:15px;
+
+    color:var(--yellow);
+
+}
+
+#resultDescription{
+
+    font-size:20px;
+
+    margin-bottom:30px;
+
+}
+
+.windowButtons{
+
+    display:flex;
+
+    justify-content:center;
+
+    gap:14px;
+
+}
+
+.windowButtons button{
+
+    width:170px;
+
+    height:50px;
+
+    border:none;
+
+    border-radius:12px;
+
+    background:var(--green);
+
+    color:white;
+
+    cursor:pointer;
+
+    transition:.2s;
+
+}
+
+.windowButtons button:hover{
+
+    background:var(--greenHover);
+
+}
+
+
+
+/*==================================================
+    ANIMATIONS
+==================================================*/
+
+@keyframes chatAppear{
+
+    from{
+
+        opacity:0;
+
+        transform:translateY(10px);
+
+    }
+
+    to{
+
+        opacity:1;
+
+        transform:none;
+
+    }
+
+}
+
+@keyframes toastAppear{
+
+    from{
+
+        opacity:0;
+
+        transform:
+
+            translateX(40px);
+
+    }
+
+    to{
+
+        opacity:1;
+
+        transform:none;
+
+    }
+
+}
+
+@keyframes checkFlash{
+
+    0%{
+
+        box-shadow:0 0 0 rgba(255,0,0,0);
+
+    }
+
+    50%{
+
+        box-shadow:
+
+        inset 0 0 60px rgba(255,0,0,.55);
+
+    }
+
+    100%{
+
+        box-shadow:0 0 0 rgba(255,0,0,0);
+
+    }
+
+}
+
+.square.check{
+
+    animation:
+
+        checkFlash
+
+        .8s infinite;
+
+}
+
+/*==================================================
+    PROMOTION WINDOW
+==================================================*/
+
+#promotionWindow{
+
+    width:420px;
+
+    text-align:center;
+
+}
+
+#promotionWindow h2{
+
+    margin-bottom:20px;
+
+    font-size:28px;
+
+}
+
+#promotionPieces{
+
+    display:grid;
+
+    grid-template-columns:repeat(4,1fr);
+
+    gap:18px;
+
+}
+
+.promotionPiece{
+
+    aspect-ratio:1/1;
+
+    display:flex;
+
+    justify-content:center;
+
+    align-items:center;
+
+    background:#2A2D37;
+
+    border-radius:14px;
+
+    cursor:pointer;
+
+    transition:.2s;
+
+}
+
+.promotionPiece:hover{
+
+    background:var(--green);
+
+    transform:translateY(-4px);
+
+}
+
+.promotionPiece img{
+
+    width:72%;
+
+    height:72%;
+
+}
+
+
+
+/*==================================================
+    BUTTONS
+==================================================*/
+
+button{
+
+    transition:
+        background .2s,
+        transform .15s,
+        box-shadow .2s;
+
+}
+
+button:hover{
+
+    box-shadow:
+        0 0 15px rgba(24,201,100,.25);
+
+}
+
+button:active{
+
+    transform:scale(.96);
+
+}
+
+
+
+/*==================================================
+    INPUT
+==================================================*/
+
+input{
+
+    transition:
+        border .2s,
+        box-shadow .2s;
+
+}
+
+input:focus{
+
+    box-shadow:
+        0 0 15px rgba(24,201,100,.18);
+
+}
+
+
+
+/*==================================================
+    PIECE EFFECT
+==================================================*/
+
+.piece{
+
+    transition:
+
+        transform .18s,
+
+        left .22s ease,
+
+        top .22s ease,
+
+        opacity .2s,
+
+        filter .2s;
+
+}
+
+.piece:hover{
+
+    filter:
+
+        drop-shadow(
+            0 0 10px
+            rgba(255,255,255,.4)
+        );
+
+}
+
+
+
+/*==================================================
+    MOVE ANIMATION
+==================================================*/
+
+.piece.moving{
+
+    z-index:100;
+
+    transition:
+
+        left .18s linear,
+
+        top .18s linear;
+
+}
+
+
+
+/*==================================================
+    CAPTURE EFFECT
+==================================================*/
+
+.piece.captured{
+
+    animation:
+
+        captureAnimation
+
+        .3s forwards;
+
+}
+
+@keyframes captureAnimation{
+
+    to{
+
+        transform:scale(0);
+
+        opacity:0;
+
+    }
+
+}
+
+
+
+/*==================================================
+    CHECKMATE
+==================================================*/
+
+#resultWindow.show{
+
+    animation:
+
+        popupShow
+
+        .35s ease;
+
+}
+
+@keyframes popupShow{
+
+    from{
+
+        opacity:0;
+
+        transform:
+
+            translate(-50%,-55%)
+
+            scale(.9);
+
+    }
+
+    to{
+
+        opacity:1;
+
+        transform:
+
+            translate(-50%,-50%)
+
+            scale(1);
+
+    }
+
+}
+
+
+
+/*==================================================
+    TOAST TYPES
+==================================================*/
+
+.toast.success{
+
+    border-left-color:var(--green);
+
+}
+
+.toast.warning{
+
+    border-left-color:var(--yellow);
+
+}
+
+.toast.error{
+
+    border-left-color:var(--red);
+
+}
+
+.toast.info{
+
+    border-left-color:var(--blue);
+
+}
+
+
+
+/*==================================================
+    UTILITIES
+==================================================*/
+
+.fadeIn{
+
+    animation:
+
+        fadeIn
+
+        .25s ease;
+
+}
+
+.fadeOut{
+
+    animation:
+
+        fadeOut
+
+        .25s ease forwards;
+
+}
+
+.scaleIn{
+
+    animation:
+
+        scaleIn
+
+        .25s ease;
+
+}
+
+.glow{
+
+    box-shadow:
+
+        0 0 20px
+
+        rgba(24,201,100,.35);
+
+}
+
+.hidden{
+
+    display:none !important;
+
+}
+
+.center{
+
+    display:flex;
+
+    justify-content:center;
+
+    align-items:center;
+
+}
+
+
+
+/*==================================================
+    KEYFRAMES
+==================================================*/
+
+@keyframes fadeIn{
+
+    from{
+
+        opacity:0;
+
+    }
+
+    to{
+
+        opacity:1;
+
+    }
+
+}
+
+@keyframes fadeOut{
+
+    to{
+
+        opacity:0;
+
+    }
+
+}
+
+@keyframes scaleIn{
+
+    from{
+
+        transform:scale(.85);
+
+        opacity:0;
+
+    }
+
+    to{
+
+        transform:scale(1);
+
+        opacity:1;
+
+    }
+
+}
+
+
+
+/*==================================================
+    RESPONSIVE
+==================================================*/
+
+@media(max-width:1400px){
+
+    #game{
+
+        grid-template-columns:
+
+            260px
+
+            1fr
+
+            300px;
+
+    }
+
+}
+
+
+
+@media(max-width:1100px){
+
+    #game{
+
+        grid-template-columns:
+
+            240px
+
+            1fr;
+
+    }
+
+    #rightPanel{
+
+        display:none;
+
+    }
+
+}
+
+
+
+@media(max-width:800px){
+
+    #game{
+
+        display:flex;
+
+        flex-direction:column;
+
+    }
+
+    #leftPanel{
+
+        width:100%;
+
+        border-right:none;
+
+        border-bottom:
+
+            1px solid
+
+            var(--panelBorder);
+
+    }
+
+    #centerPanel{
+
+        flex:1;
+
+        padding:12px;
+
+    }
+
+    #boardWrapper{
+
+        width:min(96vw,620px);
+
+    }
+
+    #bottomBar{
+
+        flex-wrap:wrap;
+
+        justify-content:center;
+
+    }
+
+}
+
+
+
+@media(max-width:550px){
+
+    .logoCard{
+
+        display:none;
+
+    }
+
+    .playerCard img{
+
+        width:52px;
+
+        height:52px;
+
+    }
+
+    .clock h2{
+
+        font-size:28px;
+
+    }
+
+    #topBar{
+
+        flex-wrap:wrap;
+
+        gap:10px;
+
+        height:auto;
+
+        padding:12px;
+
+    }
+
+}
+
+#boardContainer{
+    display:none;
+}
+
+body.playing #boardContainer{
+    display:flex;
+}

@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="en" translate="no">
+
+<head>
+
+    <meta name="google" content="notranslate">
+    <meta name="translate" content="no">
+
+    <title>Friends - Vic Platform</title>
+
+    <link rel="stylesheet" href="style.css">
+
+    <style>
+        .container {
+            max-width: 800px;
+            margin: 30px auto;
+        }
+
+        .box {
+            background: #1f1f1f;
+            padding: 20px;
+            border-radius: 12px;
+            margin-bottom: 20px;
+        }
+
+        .row {
+            display: flex;
+            gap: 10px;
+        }
+
+        input {
+            flex: 1;
+            padding: 10px;
+            border-radius: 8px;
+            border: none;
+        }
+
+        button {
+            padding: 10px 15px;
+            background: #00ff88;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: bold;
+        }
+
+        .item {
+            display: flex;
+            justify-content: space-between;
+            padding: 10px;
+            background: #111;
+            margin-top: 10px;
+            border-radius: 8px;
+            align-items: center;
+        }
+
+        .online { color: #00ff88; }
+        .offline { color: gray; }
+
+        .request-buttons{
+            display:flex;
+            gap:8px;
+        }
+
+        .request-buttons button{
+            width:auto !important;
+            display:inline-block !important;
+            flex:none !important;
+        }
+    </style>
+</head>
+
+<body translate="no">
+
+<!-- SIDEBAR -->
+<div class="sidebar">
+
+    <h2 data-lang="platformName">
+        Vic Platform
+    </h2>
+
+    <button
+        data-lang="home"
+        onclick="location.href='index.html'">
+        🏠 Home
+    </button>
+
+    <button
+        data-lang="games"
+        onclick="location.href='games.html'">
+        🎮 Games
+    </button>
+
+    <button
+        data-lang="profile"
+        onclick="location.href='profile.html'">
+        👤 Profile
+    </button>
+
+    <button
+        data-lang="chat"
+        onclick="location.href='chat.html'">
+        💬 Chat
+    </button>
+
+    <button
+        data-lang="friends"
+        onclick="location.href='friends.html'">
+        👥 Friends
+    </button>
+
+    <button
+        data-lang="notifications"
+        onclick="location.href='notifications.html'">
+        🔔 Notifications
+    </button>
+
+    <button
+        data-lang="settings"
+        onclick="location.href='settings.html'">
+        ⚙️ Settings
+    </button>
+
+    <button
+        data-lang="login"
+        onclick="location.href='login.html'">
+        🔑 Login
+    </button>
+
+</div>
+
+
+<div class="main">
+
+<div class="container">
+
+    <h1 data-lang="friends"></h1>
+
+    <div class="box">
+        <h3>🔎 Find User</h3>
+
+        <div class="row">
+            <input id="searchInput" placeholder="Enter username">
+            <button onclick="searchUser()">Search</button>
+        </div>
+
+        <div id="searchResult"></div>
+    </div>
+
+    <div class="box">
+        <h3>📩 Friend Requests</h3>
+        <div id="requestList"></div>
+    </div>
+
+    <div class="box">
+        <h3>👥 Your Friends</h3>
+        <div id="friendList"></div>
+    </div>
+
+</div>
+
+</div>
+
+
+<script type="module" src="script.js"></script>
+
+</body>
+</html>

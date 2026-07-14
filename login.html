@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="en" translate="no">
+
+<head>
+
+    <meta name="google" content="notranslate">
+    <meta name="translate" content="no">
+
+    <title>Vic Platform - Login</title>
+
+    <link rel="stylesheet" href="style.css">
+
+</head>
+
+<body translate="no">
+
+<div class="main">
+
+<h1>Login</h1>
+
+<input
+    id="loginUsername"
+    class="textbox"
+    type="text"
+    placeholder="Username">
+
+<br><br>
+
+<input
+    id="loginPassword"
+    class="textbox"
+    type="password"
+    placeholder="Password">
+
+<br><br>
+
+<button class = "play-button" 
+        data-lang="Login"
+        onclick="login()">
+            Login
+</button>
+
+<button class = "play-button"
+        data-lang="createAccount"
+        onclick="location.href='register.html'">
+            Create Account
+    </button>
+
+<br><br>
+
+<p
+    id="loginError"
+    style="
+        color:red;
+        font-weight:bold;
+    ">
+</p>
+
+</div>
+
+<script type="module">
+
+import { db } from "./firebase.js";
+
+import {
+    ref,
+    get,
+    update
+}
+from "https://www.gstatic.com/firebasejs/10.12.2/firebase-database.js";
+
+
+window.login = async function () {
+
+    let username =
+        document
+        .getElementById(
+            "loginUsername"
+        )
+        .value
+        .trim();
+
+    let password =
+        document
+        .getElementById(
+            "loginPassword"
+        )
+        .value;
+
+    let error =
+        document.getElementById(
+            "loginError"
+        );
+
+    error.innerText = "";
+
+    // EMPTY
+    if (!username || !password) {
+
+        error.innerText =
+            "Please fill all fields.";
+
+        alert(
+            "Please fill all fields."
+        );
+
+        return;
+
+    }
+
+    // USER
+    let userRef =
+        ref(
+            db,
+            "users/" + username
+        );
+
+    let snap =
+        await get(userRef);
+
+    // ACCOUNT NOT FOUND
+    if (!snap.exists()) {
+
+        error.innerText =
+            "Account does not exist.";
+
+        alert(
+            "Account does not exist."
+        );
+
+        return;
+
+    }
+
+    let data =
+        snap.val();
+
+    // WRONG PASSWORD
+    if (
+        data.password !== password
+    ) {
+
+        error.innerText =
+            "Wrong password.";
+
+        alert(
+            "Wrong password."
+        );
+
+        return;
+
+    }
+
+    // ONLINE
+    await update(
+        userRef,
+        {
+
+            online: true,
+
+            lastSeen:
+                Date.now()
+
+        }
+    );
+
+    // SESSION
+    localStorage.setItem(
+
+        "currentUser",
+
+        JSON.stringify({
+
+            username:
+                username,
+
+            avatar:
+                data.avatar
+
+        })
+
+    );
+
+    alert(
+        "Login successful!"
+    );
+
+    // GO HOME
+    window.location.href =
+        "index.html";
+
+};
+
+</script>
+
+</body>
+</html>

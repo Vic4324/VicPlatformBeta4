@@ -1,0 +1,311 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Profile - Vic Platform</title>
+    <link rel="stylesheet" href="style.css">
+
+    <style>
+        .profile-card {
+            max-width: 600px;
+            margin: 40px auto;
+            background: #1f1f1f;
+            padding: 30px;
+            border-radius: 16px;
+            text-align: center;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.4);
+        }
+
+        .profile-avatar {
+            width: 140px;
+            height: 140px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 4px solid #00ff88;
+            margin-bottom: 15px;
+        }
+
+        .profile-name {
+            font-size: 28px;
+            font-weight: bold;
+            margin-bottom: 10px;
+        }
+
+        .profile-stats {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 15px;
+            margin-top: 20px;
+        }
+
+        .stat-box {
+            background: #2a2a2a;
+            padding: 15px;
+            border-radius: 12px;
+        }
+
+        .stat-title {
+            font-size: 14px;
+            color: #aaa;
+        }
+
+        .stat-value {
+            font-size: 20px;
+            font-weight: bold;
+            margin-top: 5px;
+        }
+
+        .level-badge {
+            display: inline-block;
+            margin-top: 10px;
+            padding: 5px 12px;
+            background: #00ff88;
+            color: black;
+            border-radius: 20px;
+            font-weight: bold;
+        }
+    </style>
+</head>
+
+<body>
+
+<!-- SIDEBAR -->
+<div class="sidebar">
+
+    <h2 data-lang="platformName">
+        Vic Platform
+    </h2>
+
+    <button
+        data-lang="home"
+        onclick="location.href='index.html'">
+        🏠 Home
+    </button>
+
+    <button
+        data-lang="games"
+        onclick="location.href='games.html'">
+        🎮 Games
+    </button>
+
+    <button
+        data-lang="profile"
+        onclick="location.href='profile.html'">
+        👤 Profile
+    </button>
+
+    <button
+        data-lang="chat"
+        onclick="location.href='chat.html'">
+        💬 Chat
+    </button>
+
+    <button
+        data-lang="friends"
+        onclick="location.href='friends.html'">
+        👥 Friends
+    </button>
+
+    <button
+        data-lang="notifications"
+        onclick="location.href='notifications.html'">
+        🔔 Notifications
+    </button>
+
+    <button
+        data-lang="settings"
+        onclick="location.href='settings.html'">
+        ⚙️ Settings
+    </button>
+
+    <button
+        data-lang="login"
+        onclick="location.href='login.html'">
+        🔑 Login
+    </button>
+
+</div>
+
+
+<!-- MAIN -->
+<div class="main">
+
+    <h1>👤 Profile</h1>
+
+    <div class="profile-card">
+
+        <img id="profileAvatar" class="profile-avatar">
+
+        <div id="profileName" class="profile-name">Loading...</div>
+
+        <div id="profileLevel" class="level-badge">Level 1</div>
+
+        <div class="profile-stats">
+
+            <div class="stat-box">
+                <div class="stat-title">Coins</div>
+                <div class="stat-value" id="profileCoins">0</div>
+            </div>
+
+            <div class="stat-box">
+                <div class="stat-title">Total Likes</div>
+                <div class="stat-value" id="profileLikes">0</div>
+            </div>
+
+            <div class="stat-box">
+                <div class="stat-title">Games Played</div>
+                <div class="stat-value" id="profileGames">0</div>
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+<script type="module">
+
+import { db } from "./firebase.js";
+
+import {
+    ref,
+    get
+}
+from "https://www.gstatic.com/firebasejs/10.12.2/firebase-database.js";
+
+
+window.addEventListener(
+    "DOMContentLoaded",
+
+    async function () {
+
+        let user =
+            JSON.parse(
+                localStorage.getItem(
+                    "currentUser"
+                )
+            );
+
+        if (!user) {
+
+            window.location.href =
+                "login.html";
+
+            return;
+        }
+
+        let username =
+            user.username;
+
+
+        let snap =
+            await get(
+                ref(
+                    db,
+                    "users/" + username
+                )
+            );
+
+
+        if (!snap.exists()) {
+
+            alert(
+                "User data not found"
+            );
+
+            return;
+        }
+
+
+        let data =
+            snap.val();
+
+
+        // avatar
+        document.getElementById(
+            "profileAvatar"
+        ).src =
+
+            data.avatar ||
+            "https://placehold.co/140x140";
+
+
+        // username
+        document.getElementById(
+            "profileName"
+        ).innerText =
+
+            data.username;
+
+
+        // coins
+        let coins =
+            data.coins || 0;
+
+        document.getElementById(
+            "profileCoins"
+        ).innerText =
+            coins;
+
+
+        // level
+        let level =
+            Math.floor(
+                coins / 100
+            ) + 1;
+
+        document.getElementById(
+            "profileLevel"
+        ).innerText =
+
+            "Level " + level;
+
+
+        // likes
+        let totalLikes = 0;
+
+        if (data.likes) {
+
+            for (let k in data.likes) {
+
+                totalLikes +=
+                    data.likes[k];
+
+            }
+
+        }
+
+        document.getElementById(
+            "profileLikes"
+        ).innerText =
+            totalLikes;
+
+
+        // games played
+        let totalGames = 0;
+
+        if (data.gamesPlayed) {
+
+            for (let k in data.gamesPlayed) {
+
+                totalGames +=
+                    data.gamesPlayed[k];
+
+            }
+
+        }
+
+        document.getElementById(
+            "profileGames"
+        ).innerText =
+            totalGames;
+
+    }
+
+);
+
+</script>
+
+<script type="module" src="script.js"></script>
+
+</body>
+</html>

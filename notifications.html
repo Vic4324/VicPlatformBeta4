@@ -1,0 +1,477 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Notifications - Vic Platform</title>
+    <link rel="stylesheet" href="style.css">
+
+    <style>
+        .notify-box{
+            background:#1f1f1f;
+            padding:20px;
+            border-radius:15px;
+            margin-bottom:20px;
+        }
+
+        .notification{
+            background:#111;
+            padding:15px;
+            border-radius:10px;
+            margin-bottom:15px;
+        }
+
+        .accept{
+            background:#00c853;
+            color:white;
+        }
+
+        .reject{
+            background:red;
+            color:white;
+        }
+
+        button{
+            padding:8px 14px;
+            border:none;
+            border-radius:8px;
+            cursor:pointer;
+            margin-right:10px;
+        }
+
+        .time{
+            color:gray;
+            font-size:13px;
+        }
+    </style>
+
+</head>
+<body>
+
+<!-- SIDEBAR -->
+<div class="sidebar">
+
+    <h2 data-lang="platformName">
+        Vic Platform
+    </h2>
+
+    <button
+        data-lang="home"
+        onclick="location.href='index.html'">
+        🏠 Home
+    </button>
+
+    <button
+        data-lang="games"
+        onclick="location.href='games.html'">
+        🎮 Games
+    </button>
+
+    <button
+        data-lang="profile"
+        onclick="location.href='profile.html'">
+        👤 Profile
+    </button>
+
+    <button
+        data-lang="chat"
+        onclick="location.href='chat.html'">
+        💬 Chat
+    </button>
+
+    <button
+        data-lang="friends"
+        onclick="location.href='friends.html'">
+        👥 Friends
+    </button>
+
+    <button
+        data-lang="notifications"
+        onclick="location.href='notifications.html'">
+        🔔 Notifications
+    </button>
+
+    <button
+        data-lang="settings"
+        onclick="location.href='settings.html'">
+        ⚙️ Settings
+    </button>
+
+    <button
+        data-lang="login"
+        onclick="location.href='login.html'">
+        🔑 Login
+    </button>
+
+</div>
+
+
+<div class="main">
+
+<h1 data-lang="notifications">🔔 Notifications</h1>
+
+<div class="notify-box">
+
+    <div id="notificationList"></div>
+
+</div>
+
+</div>
+
+<script type="module">
+
+import { db } from "./firebase.js";
+
+import {
+    ref,
+    get,
+    update,
+    onValue,
+}
+from "https://www.gstatic.com/firebasejs/10.12.2/firebase-database.js";
+
+
+let currentUser =
+    JSON.parse(
+        localStorage.getItem(
+            "currentUser"
+        )
+    );
+
+if (!currentUser) {
+
+    location.href =
+        "login.html";
+    let lastRequests = [];
+    let pageClosing = false;
+
+    window.addEventListener("beforeunload", () => {
+
+    pageClosing = true;
+
+});
+}
+
+
+
+// ====================
+// LOAD NOTIFICATIONS
+// ====================
+
+async function loadNotifications() {
+
+    if (pageClosing) {
+        return;
+    }
+
+    let box =
+        document.getElementById(
+            "notificationList"
+        );
+
+
+    // welcome message
+    box.innerHTML += `
+
+    <div class="notification">
+
+        <h3>
+            🎉 Welcome to Vic Platform!
+        </h3>
+
+        <div class="time">
+            Enjoy your experience.
+        </div>
+
+    </div>
+
+    `;
+
+
+    let snap =
+        await get(
+            ref(
+                db,
+                "users/" +
+                currentUser.username
+            )
+        );
+
+    if (!snap.exists())
+        return;
+
+
+    let data =
+        snap.val();
+
+    let requests =
+        data.requests || [];
+
+        // Không render lại nếu request không đổi
+if (
+    JSON.stringify(requests) ===
+    JSON.stringify(lastRequests)
+) {
+
+    return;
+
+}
+
+lastRequests = [...requests];
+
+    box.innerHTML = "";
+
+
+    requests.forEach(
+
+        username => {
+
+            box.innerHTML += `
+
+            <div class="notification">
+
+                <h3>
+
+                    👥 ${username}
+                    sent you a friend request
+
+                </h3>
+
+                <div class="time">
+
+                    just now
+
+                </div>
+
+                <br>
+
+                <button
+                class="accept"
+
+                onclick="acceptAndRefresh('${username}')">
+
+                    Accept
+
+                </button>
+
+                <button
+                class="reject"
+
+                onclick="rejectRequest('${username}')">
+
+                    Reject
+
+                </button>
+
+            </div>
+
+            `;
+
+        }
+
+    );
+
+}
+
+
+
+// ====================
+// ACCEPT
+// ====================
+
+window.acceptAndRefresh =
+async function (username) {
+
+    let mySnap =
+        await get(
+            ref(
+                db,
+                "users/" +
+                currentUser.username
+            )
+        );
+
+    let targetSnap =
+        await get(
+            ref(
+                db,
+                "users/" +
+                username
+            )
+        );
+
+    if (
+        !mySnap.exists() ||
+        !targetSnap.exists()
+    ) return;
+
+
+    let me =
+        mySnap.val();
+
+    let target =
+        targetSnap.val();
+
+
+    let myFriends =
+        me.friends || [];
+
+    let targetFriends =
+        target.friends || [];
+
+
+    if (
+        !myFriends.includes(
+            username
+        )
+    ) {
+
+        myFriends.push(
+            username
+        );
+
+    }
+
+
+    if (
+        !targetFriends.includes(
+            currentUser.username
+        )
+    ) {
+
+        targetFriends.push(
+            currentUser.username
+        );
+
+    }
+
+
+    let requests =
+        me.requests || [];
+
+    requests =
+        requests.filter(
+            x => x !== username
+        );
+
+
+    await update(
+
+        ref(
+            db,
+            "users/" +
+            currentUser.username
+        ),
+
+        {
+
+            friends:
+                myFriends,
+
+            requests:
+                requests
+
+        }
+
+    );
+
+
+    await update(
+
+        ref(
+            db,
+            "users/" +
+            username
+        ),
+
+        {
+
+            friends:
+                targetFriends
+
+        }
+
+    );
+
+
+    loadNotifications();
+
+};
+
+
+
+// ====================
+// REJECT
+// ====================
+
+window.rejectRequest =
+async function (username) {
+
+    let snap =
+        await get(
+            ref(
+                db,
+                "users/" +
+                currentUser.username
+            )
+        );
+
+    if (!snap.exists())
+        return;
+
+
+    let data =
+        snap.val();
+
+    let requests =
+        data.requests || [];
+
+    requests =
+        requests.filter(
+            x => x !== username
+        );
+
+
+    await update(
+
+        ref(
+            db,
+            "users/" +
+            currentUser.username
+        ),
+
+        {
+
+            requests:
+                requests
+
+        }
+
+    );
+
+
+    loadNotifications();
+
+};
+
+
+onValue(
+
+    ref(
+        db,
+        "users/" +
+        currentUser.username
+    ),
+
+    () => {
+
+        loadNotifications();
+
+    }
+
+);
+
+</script>
+
+<script type="module" src="script.js"></script>
+
+</body>
+</html>

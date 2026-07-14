@@ -1,0 +1,639 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0">
+
+    <title>
+
+        Chess Clash
+
+    </title>
+
+    <link
+        rel="stylesheet"
+        href="chessclash.css">
+
+</head>
+
+<body>
+
+<!--============================-->
+<!-- LOADING -->
+<!--============================-->
+
+<div id="loadingScreen">
+
+    <div class="loadingLogo">
+
+        <h1>
+
+            ♔ Chess Clash
+
+        </h1>
+
+        <p>
+
+            Vic Platform
+
+        </p>
+
+    </div>
+
+    <div class="loadingBar">
+
+        <div id="loadingFill">
+
+        </div>
+
+    </div>
+
+</div>
+
+<!--============================-->
+<!-- MAIN -->
+<!--============================-->
+
+<div id="game">
+
+    <!--========================-->
+    <!-- LEFT -->
+    <!--========================-->
+
+    <aside id="leftPanel">
+
+        <div class="logoCard">
+
+            <h2>
+
+                Chess Clash
+
+            </h2>
+
+            <span>
+
+                Vic Platform
+
+            </span>
+
+        </div>
+
+        <div class="playerCard">
+
+            <img
+                id="whiteAvatar"
+                src="https://placehold.co/100"
+                draggable="false">
+
+            <div class="playerText">
+
+                <h3 id="whiteUsername">
+
+                    Loading...
+
+                </h3>
+
+                <p>
+
+                    White
+
+                </p>
+
+                <span>
+
+                    Elo
+
+                    <b id="whiteElo">
+
+                        ----
+
+                    </b>
+
+                </span>
+
+            </div>
+
+        </div>
+
+        <div class="clock">
+
+            <span>
+
+                WHITE
+
+            </span>
+
+            <h2 id="whiteClock">
+
+                10:00
+
+            </h2>
+
+        </div>
+
+        <div id="matchInfo">
+
+            <div id="gameStatus">
+
+                Waiting...
+
+            </div>
+
+            <div id="connectionStatus">
+
+                Online
+
+            </div>
+
+            <div id="ping">
+
+                Ping -- ms
+
+            </div>
+
+        </div>
+
+        <div class="clock">
+
+            <span>
+
+                BLACK
+
+            </span>
+
+            <h2 id="blackClock">
+
+                10:00
+
+            </h2>
+
+        </div>
+
+        <div class="playerCard">
+
+            <img
+                id="blackAvatar"
+                src="https://placehold.co/100"
+                draggable="false">
+
+            <div class="playerText">
+
+                <h3 id="blackUsername">
+
+                    Waiting...
+
+                </h3>
+
+                <p>
+
+                    Black
+
+                </p>
+
+                <span>
+
+                    Elo
+
+                    <b id="blackElo">
+
+                        ----
+
+                    </b>
+
+                </span>
+
+            </div>
+
+        </div>
+
+        <div id="menuButtons">
+
+            <button id="vsBotButton">
+
+                VS BOT
+
+            </button>
+
+            <button id="multiButton">
+
+                MULTIPLAYER
+
+            </button>
+
+            <button id="friendsButton">
+
+                FRIENDS
+
+            </button>
+
+            <button id="shopButton">
+
+                SHOP
+
+            </button>
+
+            <button id="settingsButton">
+
+                SETTINGS
+
+            </button>
+
+            <button id="exitButton">
+
+                EXIT
+
+            </button>
+
+        </div>
+
+    </aside>
+
+    <!--========================-->
+    <!-- CENTER -->
+    <!--========================-->
+
+    <main id="centerPanel">
+
+        <div id="topBar">
+
+            <div id="turnText">
+
+                White to Move
+
+            </div>
+
+            <div id="fpsCounter">
+
+                FPS --
+
+            </div>
+
+        </div>
+
+        <div id="boardContainer">
+
+            <div id="boardWrapper">
+
+    <div id="coordinates"></div>
+
+    <div id="board"></div>
+
+</div>
+
+        </div>
+
+        <div id="bottomBar">
+
+            <button id="flipButton">
+
+                Flip
+
+            </button>
+
+            <button id="undoButton">
+
+                Undo
+
+            </button>
+
+            <button id="drawButton">
+
+                Draw
+
+            </button>
+
+            <button id="resignButton">
+
+                Resign
+
+            </button>
+
+        </div>
+
+    </main>
+
+        <!--========================-->
+    <!-- RIGHT PANEL -->
+    <!--========================-->
+
+    <aside id="rightPanel">
+
+        <!-- Move History -->
+
+        <section class="panel">
+
+            <div class="panelHeader">
+
+                <h2>
+
+                    Move History
+
+                </h2>
+
+                <button id="copyPgnButton">
+
+                    Copy PGN
+
+                </button>
+
+            </div>
+
+            <div id="moveHistory">
+
+                <!-- JS -->
+
+            </div>
+
+        </section>
+
+        <!-- Captured Pieces -->
+
+        <section class="panel">
+
+            <div class="panelHeader">
+
+                <h2>
+
+                    Captured Pieces
+
+                </h2>
+
+            </div>
+
+            <div id="capturedWhite"></div>
+
+            <div id="capturedBlack"></div>
+
+        </section>
+
+        <!-- Match Chat -->
+
+        <section class="panel chatPanel">
+
+            <div class="panelHeader">
+
+                <h2>
+
+                    Match Chat
+
+                </h2>
+
+                <button id="emojiButton">
+
+                    😊
+
+                </button>
+
+            </div>
+
+            <div id="chatMessages">
+
+            </div>
+
+            <div class="chatBottom">
+
+                <input
+                    id="chatInput"
+                    type="text"
+                    maxlength="250"
+                    placeholder="Type a message...">
+
+                <button id="sendButton">
+
+                    Send
+
+                </button>
+
+            </div>
+
+        </section>
+
+    </aside>
+
+</div>
+
+<!--============================-->
+<!-- OVERLAYS -->
+<!--============================-->
+
+<div id="overlayContainer">
+
+    <!-- Promotion -->
+
+    <div
+        id="promotionWindow"
+        class="window hidden">
+
+        <h2>
+
+            Promote Pawn
+
+        </h2>
+
+        <div id="promotionPieces">
+
+            <!-- JS -->
+
+        </div>
+
+    </div>
+
+    <!-- Result -->
+
+    <div
+        id="resultWindow"
+        class="window hidden">
+
+        <h1 id="resultTitle">
+
+            Checkmate
+
+        </h1>
+
+        <p id="resultDescription"></p>
+
+        </p>
+
+        <div class="windowButtons">
+
+            <button id="playAgainButton">
+
+                Play Again
+
+            </button>
+
+            <button id="returnHomeButton">
+
+                Return
+
+            </button>
+
+        </div>
+
+    </div>
+
+    <!-- Settings -->
+
+    <div
+        id="settingsWindow"
+        class="window hidden">
+
+        <h2>
+
+            Settings
+
+        </h2>
+
+        <div id="settingsContent">
+
+        </div>
+
+    </div>
+
+    <!-- Shop -->
+
+    <div
+        id="shopWindow"
+        class="window hidden">
+
+        <h2>
+
+            Shop
+
+        </h2>
+
+        <div id="shopContent">
+
+        </div>
+
+    </div>
+
+    <!-- Friends -->
+
+    <div
+        id="friendsWindow"
+        class="window hidden">
+
+        <h2>
+
+            Friends
+
+        </h2>
+
+        <div id="friendsContent">
+
+        </div>
+
+    </div>
+
+    <!-- Leaderboard -->
+
+    <div
+        id="leaderboardWindow"
+        class="window hidden">
+
+        <h2>
+
+            Leaderboard
+
+        </h2>
+
+        <div id="leaderboardContent">
+
+        </div>
+
+    </div>
+
+    <!-- Replay -->
+
+    <div
+        id="replayWindow"
+        class="window hidden">
+
+        <h2>
+
+            Replay
+
+        </h2>
+
+        <div id="replayContent">
+
+        </div>
+
+    </div>
+
+    <!-- Matchmaking -->
+
+    <div
+        id="matchmakingWindow"
+        class="window hidden">
+
+        <h2>
+
+            Searching for Player...
+
+        </h2>
+
+        <div id="matchmakingContent">
+
+        </div>
+
+    </div>
+
+</div>
+
+<!--============================-->
+<!-- TOAST -->
+<!--============================-->
+
+<div id="toastContainer">
+
+</div>
+
+<!--============================-->
+<!-- EFFECTS -->
+<!--============================-->
+
+<div id="effectsContainer">
+
+    <!--
+        Check
+        Checkmate
+        Last Move
+        Trails
+        Glow
+        Particles
+
+        đều do JS tạo
+    -->
+
+</div>
+
+<!--============================-->
+<!-- AUDIO -->
+<!--============================-->
+
+<audio id="moveSound"></audio>
+
+<audio id="captureSound"></audio>
+
+<audio id="checkSound"></audio>
+
+<audio id="checkmateSound"></audio>
+
+<audio id="notifySound"></audio>
+
+<!--============================-->
+<!-- MODULE -->
+<!--============================-->
+
+<script type="module" src="chessclash.js"></script>
+
+</body>
+
+</html>

@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="en" translate="no">
+
+<head>
+
+    <meta name="google" content="notranslate">
+    <meta name="translate" content="no">
+
+    <title>Games - Vic Platform</title>
+
+    <link rel="stylesheet" href="style.css">
+
+</head>
+
+<body translate="no">
+
+<!-- SIDEBAR -->
+<div class="sidebar">
+
+    <h2 data-lang="platformName">
+        Vic Platform
+    </h2>
+
+    <button
+        data-lang="home"
+        onclick="location.href='index.html'">
+        🏠 Home
+    </button>
+
+    <button
+        data-lang="games"
+        onclick="location.href='games.html'">
+        🎮 Games
+    </button>
+
+    <button
+        data-lang="profile"
+        onclick="location.href='profile.html'">
+        👤 Profile
+    </button>
+
+    <button
+        data-lang="chat"
+        onclick="location.href='chat.html'">
+        💬 Chat
+    </button>
+
+    <button
+        data-lang="friends"
+        onclick="location.href='friends.html'">
+        👥 Friends
+    </button>
+
+    <button
+        data-lang="notifications"
+        onclick="location.href='notifications.html'">
+        🔔 Notifications
+    </button>
+
+    <button
+        data-lang="settings"
+        onclick="location.href='settings.html'">
+        ⚙️ Settings
+    </button>
+
+    <button
+        data-lang="login"
+        onclick="location.href='login.html'">
+        🔑 Login
+    </button>
+
+</div>
+
+
+<!-- MAIN -->
+<div class="main">
+
+    <!-- TOPBAR -->
+    <div class="topbar">
+
+        <input type="text"
+            id="searchInput"
+            placeholder="🔍 Search games..."
+            onkeyup="searchGames()">
+
+        <div class="userinfo">
+            <img id="topAvatar" class="top-avatar" src="https://placehold.co/40x40">
+
+            <div class="user-text">
+                <div id="topUsername">Vic123</div>
+                <div class="coins" id="topCoins">🪙 0 Coins</div>
+            </div>
+        </div>
+
+    </div>
+
+    <h1 data-lang="allGames"></h1>
+
+    <!-- GAMES -->
+    <div class="games">
+
+        <!-- GAME 1 -->
+        <div class="game" id="cubeworld">
+            <img src="https://placehold.co/250x150">
+            <h3>Cube World</h3>
+
+            <p id="like-cubeworld">⭐ 0 Likes</p>
+
+            <button
+        data-lang="like"
+        onclick="likeGame('cubeworld')">👍 Like</button>
+            <button
+        data-lang="play"
+        onclick="location.href='cubeworld.html'">
+        🎮 Play
+    </button>
+        </div>
+
+        <!-- GAME 2 -->
+        <div class="game" id="neonbattlegrounds">
+            <img src="https://placehold.co/250x150">
+            <h3>Neon Battlegrounds</h3>
+
+            <p id="like-neonbattlegrounds">⭐ 0 Likes</p>
+
+            <button
+        data-lang="like"
+        onclick="likeGame('neonbattlegrounds')">👍 Like</button>
+            <button
+        data-lang="play"
+        onclick="location.href='neonbattlegrounds.html'">
+        🎮 Play
+    </button>
+        </div>
+
+        <!-- GAME 3 -->
+        <div class="game" id="connectwords">
+            <img src="https://placehold.co/250x150">
+            <h3>Connect Words</h3>
+
+            <p id="like-connectwords">⭐ 0 Likes</p>
+
+            <button
+        data-lang="like"
+        onclick="likeGame('connectwords')">👍 Like</button>
+            <button
+        data-lang="play"
+        onclick="location.href='games/connectwords/connectwords.html'">
+        🎮 Play
+    </button>
+        </div>
+
+        <!-- GAME 4 -->
+        <div class="game" id="chessclash">
+            <img src="https://placehold.co/250x150">
+            <h3>Chess Clash</h3>
+
+            <p id="like-chessclash">⭐ 0 Likes</p>
+
+            <button
+        data-lang="like"
+        onclick="likeGame('chessclash')">👍 Like</button>
+            <button
+        data-lang="play"
+        onclick="location.href='games/chessclash/chessclash.html'">
+        🎮 Play
+    </button>
+        </div>
+
+    </div>
+
+</div>
+
+<!-- SCRIPT -->
+<script type="module" src="script.js"></script>
+
+<script type="module">
+window.addEventListener("DOMContentLoaded", async () => {
+
+    await requireLogin();
+
+    loadTopbar();
+
+    loadLikes(); // ✔ giữ nguyên
+
+});
+</script>
+
+</body>
+</html>

@@ -1,0 +1,164 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Chat - Vic Platform</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- SIDEBAR -->
+<div class="sidebar">
+
+    <h2 data-lang="platformName">
+        Vic Platform
+    </h2>
+
+    <button
+        data-lang="home"
+        onclick="location.href='index.html'">
+        🏠 Home
+    </button>
+
+    <button
+        data-lang="games"
+        onclick="location.href='games.html'">
+        🎮 Games
+    </button>
+
+    <button
+        data-lang="profile"
+        onclick="location.href='profile.html'">
+        👤 Profile
+    </button>
+
+    <button
+        data-lang="chat"
+        onclick="location.href='chat.html'">
+        💬 Chat
+    </button>
+
+    <button
+        data-lang="friends"
+        onclick="location.href='friends.html'">
+        👥 Friends
+    </button>
+
+    <button
+        data-lang="notifications"
+        onclick="location.href='notifications.html'">
+        🔔 Notifications
+    </button>
+
+    <button
+        data-lang="settings"
+        onclick="location.href='settings.html'">
+        ⚙️ Settings
+    </button>
+
+    <button
+        data-lang="login"
+        onclick="location.href='login.html'">
+        🔑 Login
+    </button>
+
+</div>
+
+
+
+<!-- MAIN -->
+<div class="main">
+
+    <h1 data-lang="globalChat" id="chatTitle">🌍 Global Chat</h1>
+
+    <!-- Tabs -->
+    <div class="chat-tabs">
+
+        <button id="globalBtn" onclick="switchGlobal()">
+            <h3 data-lang="globalChat">🌍 Global Chat</h3>
+        </button>
+
+        <button id="dmBtn" onclick="showDMList()">
+            <h3 data-lang="directMessages">👥 Direct Messages</h3>
+        </button>
+
+    </div>
+
+
+    <div class="chat-container">
+
+        <!-- FRIEND PANEL -->
+        <div class="friend-panel">
+
+            <h3 data-lang="friends">👥 Friends</h3>
+
+            <div id="friendsList">
+
+                <!-- Example
+
+                <div class="friend-card">
+
+                    <div class="friend-avatar-container">
+
+                        <img src="avatar1.png" class="friend-avatar">
+
+                        <div class="online-dot-small"></div>
+
+                    </div>
+
+                    <div>
+
+                        <div class="friend-name">
+                            Player1
+                        </div>
+
+                        <div class="last-msg">
+                            Online
+                        </div>
+
+                    </div>
+
+                </div>
+
+                -->
+
+            </div>
+
+        </div>
+
+
+        <!-- CHAT PANEL -->
+        <div class="chat-panel">
+
+            <!-- Messages -->
+            <div id="messages" class="messages">
+
+            </div>
+
+
+            <!-- Input -->
+            <div class="chat-input">
+
+                <input
+    type="text"
+    id="chatInput"
+    placeholder="Type a message..."
+    
+>
+
+                <button onclick="sendMessage()">
+                    <h3 data-lang="send">Send</h3>
+                </button>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+<script type="module" src="script.js"></script>
+
+</body>
+</html>
